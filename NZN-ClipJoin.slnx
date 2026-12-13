@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NZN.ClipJoin.App/NZN.ClipJoin.App.csproj" />
+    <Project Path="src/NZN.ClipJoin.Core/NZN.ClipJoin.Core.csproj" />
+    <Project Path="src/NZN.ClipJoin.Infrastructure/NZN.ClipJoin.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NZN.ClipJoin.Tests/NZN.ClipJoin.Tests.csproj" />
+  </Folder>
+</Solution>

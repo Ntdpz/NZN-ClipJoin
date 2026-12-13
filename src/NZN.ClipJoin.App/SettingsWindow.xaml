@@ -1,0 +1,78 @@
+<Window x:Class="NZN.ClipJoin.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:NZN.ClipJoin.App"
+        Title="ตั้งค่า NZN-ClipJoin" Style="{StaticResource AppWindow}" Width="600" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False">
+    <Window.Resources>
+        <Style x:Key="ThemeIcon" TargetType="RadioButton">
+            <Setter Property="Width" Value="48" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Frame" Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
+                                BorderThickness="1" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource HoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource AccentSurfaceBrush}" />
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                <Setter TargetName="Frame" Property="BorderThickness" Value="2" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="24">
+        <TextBlock Text="ตั้งค่า" Style="{StaticResource SectionTitle}" FontSize="26" Margin="0,0,0,12" />
+        <Border Style="{StaticResource Panel}" Padding="16" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="ธีมหน้าจอ" FontWeight="SemiBold" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <RadioButton x:Name="LightTheme" GroupName="Theme" Style="{StaticResource ThemeIcon}" ToolTip="ธีมสว่าง" Margin="0,0,8,0">
+                        <Viewbox Width="21" Height="21"><Path Data="{StaticResource GlyphSun}" Style="{StaticResource OutlineGlyph}" /></Viewbox>
+                    </RadioButton>
+                    <RadioButton x:Name="DarkTheme" GroupName="Theme" Style="{StaticResource ThemeIcon}" ToolTip="ธีมมืด">
+                        <Viewbox Width="21" Height="21"><Path Data="{StaticResource GlyphMoon}" Style="{StaticResource OutlineGlyph}" /></Viewbox>
+                    </RadioButton>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Panel}" Padding="16">
+            <StackPanel>
+                <TextBlock Text="โฟลเดอร์ FFmpeg และ FFprobe" FontWeight="SemiBold" />
+                <DockPanel Margin="0,6,0,6">
+                    <Button DockPanel.Dock="Right" ToolTip="เลือกโฟลเดอร์ FFmpeg" Style="{StaticResource IconButton}" local:ButtonIcon.Glyph="{StaticResource GlyphFolder}"
+                            Click="OnBrowse" Margin="8,0,0,0" />
+                    <TextBox x:Name="ToolsPath" Style="{StaticResource PathField}"
+                             AutomationProperties.Name="โฟลเดอร์ FFmpeg และ FFprobe" />
+                </DockPanel>
+                <TextBlock Text="เว้นว่างเพื่อหาเครื่องมือจากโฟลเดอร์แอป โฟลเดอร์ tools หรือ PATH"
+                           Style="{StaticResource Caption}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Panel}" Margin="0,12,0,0" Padding="16">
+            <StackPanel>
+                <CheckBox x:Name="AllowTrackRemoval" Content="อนุญาตให้ละ Timecode และ SOS อัตโนมัติ"
+                          Foreground="{DynamicResource InkBrush}" />
+                <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Style="{StaticResource Caption}"
+                           Text="ถ้าปิดตัวเลือกนี้ โปรแกรมจะถามก่อนรวมคลิปที่ต้องละสองแทร็กนี้ในแต่ละรอบ" />
+            </StackPanel>
+        </Border>
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" Margin="0,9,0,0" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button ToolTip="ยกเลิก" Style="{StaticResource IconButton}" local:ButtonIcon.Glyph="{StaticResource GlyphClose}" IsCancel="True" Margin="0,0,8,0" />
+            <Button ToolTip="บันทึกการตั้งค่า" local:ButtonIcon.Glyph="{StaticResource GlyphSave}"
+                    IsDefault="True" Style="{StaticResource PrimaryIconButton}" Click="OnSave" />
+        </StackPanel>
+    </StackPanel>
+</Window>
