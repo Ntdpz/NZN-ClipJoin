@@ -16,7 +16,17 @@
 
 ## ติดตั้งและเปิดแอป
 
-แพ็กเกจ **Portable 1.3.0** สำหรับ Windows x64 มี .NET Desktop Runtime มาในตัว ตรวจการเปิดและใช้งานบน Windows 11 x64 แล้ว
+แพ็กเกจรุ่น **1.3.0** สำหรับ Windows x64 มี .NET Desktop Runtime, FFmpeg และ FFprobe มาในตัว สร้างทั้งสามแบบได้ตามคู่มือ ผลลัพธ์อยู่ที่ `dist/windows-x64/` [คู่มือสร้างแพ็กเกจ Windows](docs/windows-packages.md)
+
+| ไฟล์ | วิธีเปิดใช้ |
+| --- | --- |
+| `NZN-ClipJoin-Run-win-x64.exe` | ดับเบิลคลิกเพื่อเปิดแอป ครั้งแรกโปรแกรมจะแตกไฟล์ไว้ในโฟลเดอร์ของผู้ใช้ Windows ให้เอง |
+| `NZN-ClipJoin-Setup-win-x64.exe` | ติดตั้งสำหรับบัญชี Windows ที่ใช้อยู่ แล้วเปิดจากเมนู Start ถอนการติดตั้งได้ที่ **Settings → Apps → Installed apps** |
+| `NZN-ClipJoin-Portable-win-x64.zip` | แตก ZIP ทั้งชุดลงในโฟลเดอร์ที่เขียนไฟล์ได้ แล้วเปิด `NZN-ClipJoin.exe` โดยเก็บโฟลเดอร์ `tools` ไว้ข้างแอป |
+
+### ZIP Portable สำหรับใช้กับ FFmpeg ที่ติดตั้งเอง
+
+ZIP ที่สร้างด้วย `Publish-Portable.ps1` มี .NET Desktop Runtime มาในตัว ตั้งค่า FFmpeg ที่ต้องการใช้ตามขั้นตอนด้านล่าง
 
 1. แตกไฟล์ `NZN-ClipJoin-win-x64.zip` ลงในโฟลเดอร์ที่เขียนไฟล์ได้ เช่น `C:\Apps\NZN-ClipJoin` ไฟล์ ZIP อยู่ที่ `dist/NZN-ClipJoin-win-x64.zip` หลังสร้างแพ็กเกจตามขั้นตอนด้านล่าง
 2. เปิด `NZN-ClipJoin.exe`
@@ -119,7 +129,7 @@ $env:NZN_CLIPJOIN_FFMPEG_DIR = 'C:\ffmpeg\bin'
 dotnet test NZN-ClipJoin.slnx -c Release
 ```
 
-เทสต์พื้นฐานครอบคลุมการอ่านชื่อไฟล์ การจัดกลุ่ม และตำแหน่งรอยต่อ ส่วนเทสต์ที่ใช้ FFmpeg สร้างคลิปสั้นเอง เพื่อตรวจการคัดลอก การรวม การยกเลิก การข้ามไฟล์ชื่อซ้ำ และการยืนยันก่อนละแทร็ก หากหาเครื่องมือทั้งสองไม่พบ xUnit จะข้ามเทสต์ที่ต้องใช้เครื่องมือ
+เทสต์พื้นฐานครอบคลุมการอ่านชื่อไฟล์ การจัดกลุ่ม และตำแหน่งรอยต่อ ส่วนเทสต์วิดีโอใช้ FFmpeg สร้างคลิป H.264 สั้น ๆ ให้ตั้ง `NZN_CLIPJOIN_FFMPEG_DIR` ไปยัง FFmpeg ที่มีตัวเข้ารหัส `libx264` เช่น Gyan Essentials หากหา FFmpeg และ FFprobe ไม่พบ xUnit จะข้ามเทสต์วิดีโอ [FFmpeg สำหรับ Windows](https://ffmpeg.org/download.html)
 
 ชุดชื่อไฟล์ HERO7 มี 20 ชื่อและต้องจัดได้ 5 การบันทึก [ไฟล์ตัวอย่างที่ใช้ทดสอบ](tests/NZN.ClipJoin.Tests/Fixtures/GoProHero7Filenames.txt)
 
@@ -131,7 +141,7 @@ dotnet test NZN-ClipJoin.slnx -c Release
 | 2836 | 01–07 | 7 |
 | 2837 | 01–04 | 4 |
 
-## สร้าง ZIP Portable
+## สร้าง ZIP Portable สำหรับใช้กับ FFmpeg ที่ติดตั้งเอง
 
 ปิดตัวแอปใน `dist/portable-win-x64` ก่อนสร้างแพ็กเกจ เพื่อให้สคริปต์สามารถแทนที่ไฟล์โปรแกรมได้
 
@@ -161,4 +171,4 @@ dotnet test NZN-ClipJoin.slnx -c Release
 
 ## สัญญาอนุญาต
 
-ซอร์สโค้ด NZN-ClipJoin ใช้สัญญาอนุญาต MIT แพ็กเกจ Portable มีเอกสารสัญญาอนุญาตของ .NET Runtime และแอป ส่วน FFmpeg และ FFprobe ใช้ข้อกำหนดตามรุ่นไบนารีที่เลือกติดตั้ง [MIT](LICENSE) · [สัญญาอนุญาตของส่วนประกอบ](docs/dependency-licenses.md)
+ซอร์สโค้ด NZN-ClipJoin ใช้สัญญาอนุญาต MIT แพ็กเกจ Windows มีเอกสารสัญญาอนุญาตของแอปและ .NET Runtime รวมถึงเอกสาร LGPL และซอร์สโค้ดของ FFmpeg ที่มากับแพ็กเกจ [MIT](LICENSE) · [สัญญาอนุญาตของส่วนประกอบ](docs/dependency-licenses.md)

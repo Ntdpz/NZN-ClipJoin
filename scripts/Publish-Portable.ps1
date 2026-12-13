@@ -1,11 +1,12 @@
 param(
-    [string] $Dotnet = 'dotnet'
+    [string] $Dotnet = 'dotnet',
+    [string] $OutputDirectory = (Join-Path (Split-Path -Parent $PSScriptRoot) 'dist')
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $app = Join-Path $repo 'src/NZN.ClipJoin.App'
-$dist = Join-Path $repo 'dist'
+$dist = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 $stage = Join-Path $dist ('.publish-' + [guid]::NewGuid().ToString('N'))
 $portable = Join-Path $dist 'portable-win-x64'
 New-Item -ItemType Directory -Path $stage,$portable -Force | Out-Null

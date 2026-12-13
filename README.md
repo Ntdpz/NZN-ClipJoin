@@ -16,7 +16,17 @@ NZN-ClipJoin is a Windows desktop app that joins the files from a split GoPro HE
 
 ## Install and run
 
-The **1.3.0 portable build** for Windows x64 includes the .NET Desktop Runtime. It has been tested on Windows 11 x64.
+The Windows x64 packages for **1.3.0** include the .NET Desktop Runtime, FFmpeg, and FFprobe. Build all three with the [Windows packaging guide](docs/windows-packages.md). The output folder is `dist/windows-x64/`.
+
+| Download | How to use it |
+| --- | --- |
+| `NZN-ClipJoin-Run-win-x64.exe` | Double-click to open. The launcher prepares its files under your Windows profile on first use. |
+| `NZN-ClipJoin-Setup-win-x64.exe` | Install for your Windows account, then open NZN-ClipJoin from Start. Uninstall from **Settings → Apps → Installed apps**. |
+| `NZN-ClipJoin-Portable-win-x64.zip` | Extract the whole ZIP into a writable folder, then open `NZN-ClipJoin.exe`. Keep the `tools` folder beside it. |
+
+### Portable ZIP with your own FFmpeg
+
+The app-only ZIP built by `Publish-Portable.ps1` includes the .NET Desktop Runtime. To use that ZIP with your own FFmpeg build, follow these steps.
 
 1. Extract `NZN-ClipJoin-win-x64.zip` into a folder you can write to, such as `C:\Apps\NZN-ClipJoin`. The packaging script below creates the ZIP at `dist/NZN-ClipJoin-win-x64.zip`.
 2. Open `NZN-ClipJoin.exe`.
@@ -117,7 +127,7 @@ $env:NZN_CLIPJOIN_FFMPEG_DIR = 'C:\ffmpeg\bin'
 dotnet test NZN-ClipJoin.slnx -c Release
 ```
 
-Core tests cover filename parsing, grouping, and chapter boundaries. Media tests generate short clips to check copying, joining, cancellation, output collisions, and track omission approval. xUnit skips media tests if FFmpeg and FFprobe are unavailable.
+Core tests cover filename parsing, grouping, and chapter boundaries. Media tests generate short H.264 clips to check copying, joining, cancellation, output collisions, and track omission approval. Point `NZN_CLIPJOIN_FFMPEG_DIR` to a build with the `libx264` encoder, such as Gyan's Essentials build. xUnit skips media tests if FFmpeg and FFprobe are unavailable. [FFmpeg Windows builds](https://ffmpeg.org/download.html)
 
 The HERO7 fixture covers 20 filenames grouped into five recordings. [HERO7 filename fixture](tests/NZN.ClipJoin.Tests/Fixtures/GoProHero7Filenames.txt)
 
@@ -129,7 +139,7 @@ The HERO7 fixture covers 20 filenames grouped into five recordings. [HERO7 filen
 | 2836 | 01–07 | 7 |
 | 2837 | 01–04 | 4 |
 
-## Build the portable ZIP
+## Build the app-only portable ZIP
 
 Close any copy of the app running from `dist/portable-win-x64` so the script can replace the executable.
 
@@ -159,4 +169,4 @@ The script creates `dist/NZN-ClipJoin-win-x64.zip` and `dist/portable-win-x64/NZ
 
 ## License
 
-The NZN-ClipJoin source is licensed under MIT. The portable package includes the app and .NET Runtime license files. FFmpeg and FFprobe are subject to the terms of the binaries you install. [MIT license](LICENSE) · [Dependency licenses](docs/dependency-licenses.md)
+The NZN-ClipJoin source is licensed under MIT. The Windows packages include the app and .NET Runtime license notices, along with the LGPL notices and source for the bundled FFmpeg build. [MIT license](LICENSE) · [Dependency licenses](docs/dependency-licenses.md)
