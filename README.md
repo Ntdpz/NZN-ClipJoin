@@ -1,26 +1,26 @@
 # NZN-ClipJoin
 
-แอปเดสก์ท็อป Windows สำหรับรวมคลิป GoPro HERO7 ที่กล้องแบ่งเป็นหลายไฟล์ ให้กลับมาเป็นวิดีโอหนึ่งไฟล์ต่อการบันทึกหนึ่งครั้ง เลือกโฟลเดอร์จากการ์ด SD หรือจากเครื่อง ดูคลิปตามลำดับในหน้าหลัก แล้วรวมแบบ Stream Copy เพื่อเก็บคุณภาพวิดีโอและเสียงจากต้นฉบับ ทุกขั้นตอนทำงานบนเครื่องแบบออฟไลน์
+**English** · [ภาษาไทย](README.th.md)
 
-![หน้าหลัก NZN-ClipJoin แสดงรายการคลิป พรีวิว และแถบภาพตามลำดับตอน](docs/screenshot.png)
+NZN-ClipJoin is a Windows desktop app that joins the files from a split GoPro HERO7 recording into a single MP4. Open a folder on an SD card or local drive, preview the chapters in order, and join them with FFmpeg stream copy to preserve the original video and audio quality. The entire workflow runs offline.
 
-## ความสามารถหลัก
+![NZN-ClipJoin showing the recording list, preview, and chapter filmstrip](docs/screenshot.png)
 
-- จัดกลุ่มไฟล์ GoPro ตามชื่อและเรียงตอนให้อัตโนมัติ พร้อมแจ้งตอนที่ขาดหรือซ้ำ
-- ดูภาพย่อ เล่นพรีวิว และเลื่อนไปยังรอยต่อของคลิปได้จากหน้าหลัก การคลิกดูคลิปแยกจากการติ๊กรายการเข้าคิว
-- รวมหลายรายการในคิวเดียว ดูความคืบหน้า ขนาดที่เขียน ความเร็ว และเวลาที่เหลือโดยประมาณ พร้อมปุ่มยกเลิก
-- ตรวจพื้นที่ปลายทางและผลลัพธ์ก่อนบันทึก ข้ามไฟล์ชื่อซ้ำ และแสดงผลแยกรายการ
-- ใช้หน้าจอภาษาไทย เลือกธีมสว่างหรือมืดได้ ชี้เมาส์ที่ไอคอนเพื่อดูชื่อคำสั่ง
+## Features
 
-## ติดตั้งและเปิดแอป
+- Automatically group and sort GoPro clips by filename, with warnings for missing or duplicate chapters.
+- Browse thumbnails, play recordings, and preview chapter transitions in the main window. The recording you preview is independent of the boxes you check for merging.
+- Queue several recordings at once and monitor progress, bytes written, throughput, and estimated time remaining. You can stop the queue while it runs.
+- Check available space and validate the finished file before saving. The app skips existing output names and reports the outcome of each recording.
+- Use the Thai interface in light or dark mode. Hover over an icon to see its action.
 
-แพ็กเกจ **Portable 1.3.0** สำหรับ Windows x64 มี .NET Desktop Runtime มาในตัว ตรวจการเปิดและใช้งานบน Windows 11 x64 แล้ว
+## Install and run
 
-1. แตกไฟล์ `NZN-ClipJoin-win-x64.zip` ลงในโฟลเดอร์ที่เขียนไฟล์ได้ เช่น `C:\Apps\NZN-ClipJoin` ไฟล์ ZIP อยู่ที่ `dist/NZN-ClipJoin-win-x64.zip` หลังสร้างแพ็กเกจตามขั้นตอนด้านล่าง
-2. เปิด `NZN-ClipJoin.exe`
-3. ดาวน์โหลด FFmpeg สำหรับ Windows แล้ววาง `ffmpeg.exe` และ `ffprobe.exe` คู่กันในโฟลเดอร์ `tools` ข้างตัวแอป หรือกดไอคอนตั้งค่ามุมขวาบนแล้วเลือกโฟลเดอร์ `bin` ที่มีทั้งสองไฟล์ จากนั้นกดไอคอนบันทึก จุดสีเขียวข้าง **FFmpeg** หมายถึงแอปพบเครื่องมือแล้ว [ดาวน์โหลด FFmpeg](https://ffmpeg.org/download.html)
+The **1.3.0 portable build** for Windows x64 includes the .NET Desktop Runtime. It has been tested on Windows 11 x64.
 
-ตัวอย่างการวางไฟล์
+1. Extract `NZN-ClipJoin-win-x64.zip` into a folder you can write to, such as `C:\Apps\NZN-ClipJoin`. The packaging script below creates the ZIP at `dist/NZN-ClipJoin-win-x64.zip`.
+2. Open `NZN-ClipJoin.exe`.
+3. Download a Windows build of FFmpeg. Put `ffmpeg.exe` and `ffprobe.exe` together in a `tools` folder next to the app. You can also open Settings in the upper-right corner, select the folder containing both executables, and save. A green dot next to **FFmpeg** means the app found both tools. [Download FFmpeg](https://ffmpeg.org/download.html)
 
 ```text
 NZN-ClipJoin/
@@ -31,44 +31,44 @@ NZN-ClipJoin/
     └── ffprobe.exe
 ```
 
-## วิธีพรีวิวและรวมคลิป
+## Preview and join recordings
 
-1. ลากโฟลเดอร์คลิป เช่น `E:\DCIM\100GOPRO` มาวางในหน้าต่าง หรือกดไอคอนโฟลเดอร์ข้างช่อง **ต้นทาง** แอปอ่านไฟล์ในโฟลเดอร์ที่เลือกโดยตรง
-2. คลิกภาพย่อด้านซ้ายเพื่อเปิดพรีวิวด้านขวา แล้วกดปุ่มเล่น คลิกตอนในแถบภาพเพื่อข้ามไปดูตอนนั้น ขีดบนแถบเวลาคือตำแหน่งรอยต่อ
-3. ถ้าต้องการดูช่วงก่อนและหลังรอยต่อ ให้เลือกตอนที่สองเป็นต้นไป แล้วกดไอคอน **เล่นช่วงรอยต่อ** ทางขวาของแถบเวลา
-4. ติ๊กรายการที่จะรวม เลือกโฟลเดอร์ปลายทางที่มีอยู่แล้วและคนละที่กับต้นทาง จากนั้นกด **รวมวิดีโอ**
-5. เมื่อเสร็จ กดไอคอนเอกสารเพื่อดูผลการรวมหรือไอคอนโฟลเดอร์เปิดเพื่อดูไฟล์ เช่น `GoPro_2833.mp4`
+1. Drop the folder containing your clips onto the window, or use the folder icon beside the source field. For a GoPro SD card, select the folder that directly contains the MP4 files, such as `E:\DCIM\100GOPRO`.
+2. Click a thumbnail on the left to load the preview on the right, then press Play. Click a chapter in the filmstrip to jump to its start. The marks on the timeline show the chapter boundaries.
+3. To check a transition, select the second chapter or any later chapter and press the transition preview icon at the right end of the timeline.
+4. Check the recordings to join. Select an existing output folder separate from the source folder, then click the green merge button (**รวมวิดีโอ**).
+5. Once the queue finishes, use the document icon to see the results or the open-folder icon to find the output files, such as `GoPro_2833.mp4`.
 
-[คู่มือใช้งานฉบับสั้น](docs/usage.md) · [แนวทางออกแบบหน้าจอ](design.md)
+[Quick-start guide in Thai](docs/usage.md) · [Interface design notes](design.md)
 
-## รูปแบบไฟล์และชื่อผลลัพธ์
+## Supported filenames and output naming
 
-แอปรองรับชื่อ MP4 แบบ `GH` หรือ `GX` ตามด้วยเลขตอน 2 หลักและรหัสการบันทึก 4 หลัก เช่น `GH012833.MP4` คือคำนำหน้า `GH` ตอนที่ `01` ของการบันทึก `2833` ชื่อไฟล์รองรับทั้งตัวพิมพ์เล็กและตัวพิมพ์ใหญ่ รหัสที่มีศูนย์นำหน้า เช่น `0042` จะคงรูปเดิมในชื่อผลลัพธ์
+The app accepts GoPro MP4 filenames with a `GH` or `GX` prefix, a two-digit chapter number, and a four-digit recording ID. For example, `GH012833.MP4` is chapter `01` of recording `2833` with the `GH` prefix. Filename matching is case-insensitive, and recording IDs such as `0042` retain their leading zeros.
 
-- แอปจัดกลุ่มตามโฟลเดอร์ คำนำหน้า และรหัสการบันทึก แล้วเรียงตามเลขตอน ตัวอย่าง `GH012833.MP4`, `GH022833.MP4` และ `GH032833.MP4` จะได้ `GoPro_2833.mp4`
-- หากคิวเดียวกันมี `GH` และ `GX` ที่ใช้รหัส `2833` ร่วมกัน ชื่อผลลัพธ์จะแยกเป็น `GoPro_GH_2833.mp4` และ `GoPro_GX_2833.mp4`
-- การตรวจตอนขาดใช้ช่วงจากตอนแรกถึงตอนสุดท้ายที่พบ ถ้าต้นหรือท้ายหาย ต้องตรวจจากไฟล์บนการ์ดหรือจากระยะเวลาที่คาดไว้
-- ชื่ออื่น เช่น `notes.txt` หรือ `GH012833.MOV` จะอยู่ในรายการไฟล์ที่ไม่รองรับ
+- Recordings are grouped by source folder, prefix, and recording ID. Chapters are sorted numerically. For example, `GH012833.MP4`, `GH022833.MP4`, and `GH032833.MP4` form `GoPro_2833.mp4`.
+- If the same queue contains both `GH` and `GX` recordings with ID `2833`, the outputs are named `GoPro_GH_2833.mp4` and `GoPro_GX_2833.mp4`.
+- The gap check covers the range between the first and last chapters found. Use the original card or the expected recording length to check for missing chapters at either end.
+- Files such as `notes.txt` or `GH012833.MOV` appear in the unsupported-files list.
 
-## แอปเขียนผลลัพธ์อย่างไร
+## How merging works
 
-| กรณี | สิ่งที่แอปทำ |
+| Case | App behavior |
 | --- | --- |
-| การบันทึกมีตอนเดียว | คัดลอกทั้งไฟล์ แล้วตรวจสตรีม ระยะเวลา และขนาดไฟล์ |
-| การบันทึกมีหลายตอน | ใช้ FFprobe ตรวจว่าสตรีมเข้ากัน แล้วให้ FFmpeg ต่อคลิปด้วย Stream Copy |
-| มีแทร็ก Timecode (`tmcd`) หรือ SOS (`fdsc`) ในงานหลายตอน | ตามค่าเริ่มต้น แอปถามเมื่อพบครั้งแรก ให้เลือก **รวมโดยละแทร็ก** หรือ **ข้ามรายการที่มีแทร็ก** คำตอบมีผลกับคิวรอบนั้น การอนุญาตอัตโนมัติเป็นตัวเลือกในหน้าตั้งค่า |
-| มีข้อมูล GoPro GPMD (`gpmd`) | คัดลอกแทร็กนี้และตรวจจำนวนตัวอย่างเมื่อ FFprobe อ่านจำนวนได้ ถ้าอ่านไม่ได้ แอปแจ้งไว้ในผลการรวม |
-| ข้อมูลระดับคอนเทนเนอร์ | งานหลายตอนใช้แท็กจากตอนแรก ข้อมูลเฉพาะกล้องบางรายการอาจเปลี่ยนหรือหายระหว่างเขียน MP4 |
-| มีไฟล์ปลายทางชื่อเดียวกัน | ข้ามรายการนั้นแล้วทำรายการถัดไป |
-| ยกเลิกระหว่างรวม | หยุดงานที่กำลังเขียนและหยุดคิว ไฟล์ที่บันทึกสำเร็จก่อนหน้านั้นเปิดใช้ได้ตามปกติ |
+| Single-chapter recording | Copies the entire file and checks its streams, duration, and size. |
+| Multi-chapter recording | Uses FFprobe to check stream compatibility, then joins the chapters with FFmpeg stream copy. |
+| Timecode (`tmcd`) or SOS (`fdsc`) in a multi-chapter recording | By default, the app prompts the first time it encounters these tracks in a queue. Choose whether to omit them or skip affected recordings. The choice applies to the current queue. Settings also offers an automatic omission option. |
+| GoPro GPMD telemetry (`gpmd`) | Copies the track and checks its sample count when FFprobe can read it. The results show when sample-count verification is unavailable. |
+| Container metadata | Multi-chapter output uses tags from the first chapter. Some camera-specific metadata may change or be lost when writing the MP4 container. |
+| Output name already exists | Skips the recording and continues the queue. |
+| Queue is cancelled | Stops the active write and cancels the remaining queue. Results saved earlier are available in the output folder. |
 
-แอปเขียนวิดีโอลงไฟล์ชั่วคราวในโฟลเดอร์ปลายทาง ใช้ FFprobe ตรวจผล แล้วเปลี่ยนเป็นชื่อจริงเมื่อผ่านการตรวจ รายละเอียดเกี่ยวกับตัวอย่างจาก HERO7 และขอบเขตการทดสอบอยู่ในบันทึกการตรวจสอบ [บันทึกการตรวจสอบ](docs/implementation-plan.md)
+The app writes to a temporary file in the output folder, validates it with FFprobe, and renames it to the final filename after validation. See the verification notes for the HERO7 samples used and the scope of testing. [Verification notes](docs/implementation-plan.md)
 
-## พัฒนาจากซอร์สโค้ด
+## Develop from source
 
-ใช้ **C# และ .NET 10** โดยหน้าต่างเดสก์ท็อปเขียนด้วย **WPF/XAML** ส่วน FFmpeg และ FFprobe ทำงานเป็นโปรแกรมแยก ชุดทดสอบใช้ xUnit
+The desktop app uses **C#**, **.NET 10**, and **WPF/XAML**. FFmpeg and FFprobe run as separate executables. The test suite uses xUnit.
 
-ติดตั้ง .NET 10 SDK บน Windows แล้วเปิด PowerShell ที่โฟลเดอร์โปรเจกต์ เปลี่ยนพาธ FFmpeg ให้ตรงกับเครื่อง [ดาวน์โหลด .NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+Install the .NET 10 SDK on Windows and open PowerShell in the project directory. Set the FFmpeg path to the folder containing both tools. [Download the .NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
 ```powershell
 $env:NZN_CLIPJOIN_FFMPEG_DIR = 'C:\ffmpeg\bin'
@@ -76,23 +76,23 @@ dotnet build NZN-ClipJoin.slnx -c Release
 dotnet run --project src/NZN.ClipJoin.App -c Release
 ```
 
-### การตั้งค่า FFmpeg
+### FFmpeg configuration
 
-แอปเก็บการตั้งค่าไว้ใน `NZN-ClipJoin.settings.json` ข้างไฟล์โปรแกรม ค่านี้ครอบคลุมโฟลเดอร์เครื่องมือ ธีม และตัวเลือกอนุญาตให้ละแทร็ก Timecode/SOS อัตโนมัติ
+The app saves its settings in `NZN-ClipJoin.settings.json` next to the executable. The file stores the tools directory, theme, and preference for automatically omitting Timecode and SOS tracks.
 
-เมื่อระบุโฟลเดอร์เครื่องมือในหน้าตั้งค่า แอปจะใช้พาธนั้นก่อน `NZN_CLIPJOIN_FFMPEG_DIR` หากว่างทั้งสองค่า แอปจะค้นในโฟลเดอร์ `tools` ข้างโปรแกรม จากนั้นค้นในโฟลเดอร์โปรแกรมและ `PATH` ตามลำดับ ทั้ง `ffmpeg.exe` และ `ffprobe.exe` ต้องอยู่ในโฟลเดอร์เดียวกัน
+The tools directory saved in Settings takes precedence over `NZN_CLIPJOIN_FFMPEG_DIR`. When both are unset, the app searches the `tools` folder beside the executable, the executable's folder, and the directories in `PATH`, in that order. Keep `ffmpeg.exe` and `ffprobe.exe` in the same directory.
 
-### โครงสร้างโปรเจกต์
+### Project layout
 
-| ส่วน | หน้าที่ |
+| Component | Responsibility |
 | --- | --- |
-| [App](src/NZN.ClipJoin.App) | หน้าต่าง WPF, `MainViewModel`, พรีวิวบนตัวเล่นของ Windows และการตั้งค่า |
-| [Core](src/NZN.ClipJoin.Core) | อ่านชื่อไฟล์ จัดกลุ่ม วางแผนชื่อผลลัพธ์ ควบคุมคิว และคำนวณตำแหน่งบนแถบเวลา |
-| [Infrastructure](src/NZN.ClipJoin.Infrastructure) | เรียก FFmpeg และ FFprobe อ่านภาพย่อ ตรวจพื้นที่ปลายทาง เขียนและตรวจไฟล์ผลลัพธ์ |
-| [Tests](tests/NZN.ClipJoin.Tests) | เทสต์ชื่อไฟล์ การจัดกลุ่ม แถบเวลา และงานรวมวิดีโอด้วยไฟล์ทดสอบ |
-| [scripts](scripts) | สคริปต์สร้างแพ็กเกจ Portable สำหรับ Windows x64 |
+| [App](src/NZN.ClipJoin.App) | WPF windows, `MainViewModel`, preview playback through Windows, and settings. |
+| [Core](src/NZN.ClipJoin.Core) | Filename parsing, recording grouping, output naming, queue control, and timeline calculations. |
+| [Infrastructure](src/NZN.ClipJoin.Infrastructure) | FFmpeg and FFprobe process calls, thumbnails, output capacity checks, and file writing and validation. |
+| [Tests](tests/NZN.ClipJoin.Tests) | Filename, grouping, timeline, and media integration tests. |
+| [scripts](scripts) | Packaging script for the Windows x64 portable build. |
 
-ตัวอย่างเรียกใช้ Core เพื่ออ่านรายการตอนตามลำดับ
+Use the Core library to read recording groups and their chapter counts.
 
 ```csharp
 using System;
@@ -108,20 +108,20 @@ foreach (RecordingGroup recording in result.Recordings)
 }
 ```
 
-`GroupingResult` ส่งคืนทั้งกลุ่มการบันทึกและรายการ `UnsupportedFiles` ถ้าเรียกใช้ Core โดยตรง ให้ส่งพาธที่ได้จากการอ่านโฟลเดอร์ เพราะ Core แยกตัวพิมพ์เล็กและตัวพิมพ์ใหญ่ในพาธโฟลเดอร์
+`GroupingResult` includes both the recording groups and `UnsupportedFiles`. Pass in paths from directory enumeration when calling Core directly, since source directory comparisons are case-sensitive.
 
-## รันชุดทดสอบ
+## Run tests
 
 ```powershell
 $env:NZN_CLIPJOIN_FFMPEG_DIR = 'C:\ffmpeg\bin'
 dotnet test NZN-ClipJoin.slnx -c Release
 ```
 
-เทสต์พื้นฐานครอบคลุมการอ่านชื่อไฟล์ การจัดกลุ่ม และตำแหน่งรอยต่อ ส่วนเทสต์ที่ใช้ FFmpeg สร้างคลิปสั้นเอง เพื่อตรวจการคัดลอก การรวม การยกเลิก การข้ามไฟล์ชื่อซ้ำ และการยืนยันก่อนละแทร็ก หากหาเครื่องมือทั้งสองไม่พบ xUnit จะข้ามเทสต์ที่ต้องใช้เครื่องมือ
+Core tests cover filename parsing, grouping, and chapter boundaries. Media tests generate short clips to check copying, joining, cancellation, output collisions, and track omission approval. xUnit skips media tests if FFmpeg and FFprobe are unavailable.
 
-ชุดชื่อไฟล์ HERO7 มี 20 ชื่อและต้องจัดได้ 5 การบันทึก [ไฟล์ตัวอย่างที่ใช้ทดสอบ](tests/NZN.ClipJoin.Tests/Fixtures/GoProHero7Filenames.txt)
+The HERO7 fixture covers 20 filenames grouped into five recordings. [HERO7 filename fixture](tests/NZN.ClipJoin.Tests/Fixtures/GoProHero7Filenames.txt)
 
-| รหัสการบันทึก | เลขตอนที่พบ | จำนวนไฟล์ |
+| Recording ID | Chapters | Files |
 | --- | --- | ---: |
 | 2833 | 01–06 | 6 |
 | 2834 | 01 | 1 |
@@ -129,34 +129,34 @@ dotnet test NZN-ClipJoin.slnx -c Release
 | 2836 | 01–07 | 7 |
 | 2837 | 01–04 | 4 |
 
-## สร้าง ZIP Portable
+## Build the portable ZIP
 
-ปิดตัวแอปใน `dist/portable-win-x64` ก่อนสร้างแพ็กเกจ เพื่อให้สคริปต์สามารถแทนที่ไฟล์โปรแกรมได้
+Close any copy of the app running from `dist/portable-win-x64` so the script can replace the executable.
 
 ```powershell
 .\scripts\Publish-Portable.ps1
 ```
 
-หาก `dotnet` ไม่อยู่ใน `PATH` ให้ส่งพาธเต็มไปที่สคริปต์
+If `dotnet` is outside your `PATH`, pass the full path to the SDK executable.
 
 ```powershell
 .\scripts\Publish-Portable.ps1 -Dotnet 'C:\dotnet\dotnet.exe'
 ```
 
-ผลลัพธ์อยู่ที่ `dist/NZN-ClipJoin-win-x64.zip` และ `dist/portable-win-x64/NZN-ClipJoin.exe` ใน ZIP มีไฟล์โปรแกรมพร้อม .NET Runtime คู่มือ `START-HERE.md` และเอกสารสัญญาอนุญาต ผู้ใช้จัดเตรียม FFmpeg และ FFprobe ตามขั้นตอนติดตั้ง
+The script creates `dist/NZN-ClipJoin-win-x64.zip` and `dist/portable-win-x64/NZN-ClipJoin.exe`. The ZIP contains the executable with the .NET Runtime, the `START-HERE.md` guide, and license files. Set up FFmpeg and FFprobe using the installation steps above.
 
-## แก้ปัญหาที่พบบ่อย
+## Troubleshooting
 
-| อาการ | วิธีตรวจ |
+| Symptom | What to check |
 | --- | --- |
-| เลือกโฟลเดอร์แล้วไม่มีคลิปในรายการ | เลือกโฟลเดอร์ที่มีไฟล์ MP4 โดยตรง เช่น `DCIM\100GOPRO` และตรวจว่าชื่อไฟล์ยังอยู่ในรูปแบบ GoPro |
-| จุดข้าง FFmpeg ยังไม่เป็นสีเขียว | เปิดตั้งค่าแล้วเลือกโฟลเดอร์ที่มีทั้ง `ffmpeg.exe` และ `ffprobe.exe` กดบันทึก |
-| กดรวมวิดีโอไม่ได้ | อ่านข้อความข้างปุ่ม เลือกปลายทางคนละที่กับต้นทาง และติ๊กรายการที่พร้อมรวม |
-| คลิปขึ้นว่าให้ตรวจคลิปย่อย | คลิกรายการนั้นเพื่อดูหมายเลขตอนที่ขาดหรือซ้ำเหนือพรีวิว แล้วจัดไฟล์ให้ครบก่อนสแกนอีกครั้ง |
-| พรีวิวไม่ขึ้นหรือเล่นไม่ได้ | ลองเปิดไฟล์ต้นฉบับในตัวเล่นของ Windows และตรวจตัวถอดรหัสของไฟล์นั้น งานรวมใช้ FFmpeg และรายงานผลแยกในแอป |
-| รวมเสร็จแต่ไม่มีไฟล์ใหม่ | กดไอคอนเอกสารเพื่อดูผลการรวม อาจพบชื่อไฟล์ซ้ำ พื้นที่ไม่พอ หรือคลิปในกลุ่มมีสตรีมต่างกัน |
-| ผลลัพธ์ใหญ่เกินขนาดไฟล์ที่รองรับ | ใช้ปลายทางแบบ NTFS หรือ exFAT หากไฟล์ที่รวมจะมีขนาดประมาณ 4 GiB ขึ้นไปและปลายทางเดิมเป็น FAT32 |
+| No clips appear | Select the folder directly containing the MP4 files and check that they follow the supported GoPro naming format. |
+| The FFmpeg dot is not green | In Settings, select the folder containing both `ffmpeg.exe` and `ffprobe.exe`, then save. |
+| The merge button is disabled | Read the message beside the button, select an output folder separate from the source, and check a recording that is ready to merge. |
+| A recording has a chapter warning | Click the recording to see the missing or duplicate chapter numbers above the preview. Resolve the file issue, then rescan. |
+| A preview does not play | Try opening the source file in a Windows media player and check whether the required decoder is available. The app reports FFmpeg merge results separately. |
+| The queue finishes with no new files | Open the results to check for existing output names, insufficient storage, or incompatible streams. |
+| The estimated output is too large for FAT32 | Select an NTFS or exFAT output drive for files around 4 GiB or larger. |
 
-## สัญญาอนุญาต
+## License
 
-ซอร์สโค้ด NZN-ClipJoin ใช้สัญญาอนุญาต MIT แพ็กเกจ Portable มีเอกสารสัญญาอนุญาตของ .NET Runtime และแอป ส่วน FFmpeg และ FFprobe ใช้ข้อกำหนดตามรุ่นไบนารีที่เลือกติดตั้ง [MIT](LICENSE) · [สัญญาอนุญาตของส่วนประกอบ](docs/dependency-licenses.md)
+The NZN-ClipJoin source is licensed under MIT. The portable package includes the app and .NET Runtime license files. FFmpeg and FFprobe are subject to the terms of the binaries you install. [MIT license](LICENSE) · [Dependency licenses](docs/dependency-licenses.md)
