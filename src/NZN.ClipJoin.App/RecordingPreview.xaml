@@ -3,6 +3,59 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:NZN.ClipJoin.App"
              Loaded="OnLoaded" Unloaded="OnUnloaded">
+    <UserControl.Resources>
+        <Style x:Key="TimelineRepeatButton" TargetType="RepeatButton">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Grid Background="Transparent">
+                            <Border Height="4" VerticalAlignment="Center" CornerRadius="2"
+                                    Background="{TemplateBinding Foreground}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PreviewTimelineSlider" TargetType="Slider">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid x:Name="Timeline" Background="Transparent">
+                            <Track x:Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                                   Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource TimelineRepeatButton}"
+                                                  Foreground="{DynamicResource AccentBrush}" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="18" Height="18">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource SurfaceBrush}"
+                                                        BorderThickness="2" CornerRadius="9" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource TimelineRepeatButton}"
+                                                  Foreground="{DynamicResource TimelineBrush}" />
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Timeline" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
     <Grid Background="{DynamicResource SurfaceBrush}" Margin="12,8,12,8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -37,6 +90,7 @@
                     Style="{StaticResource IconButton}" IsEnabled="False" Click="OnPlayPause" Margin="0,0,10,0" />
             <Grid Grid.Column="1" VerticalAlignment="Center">
                 <Slider x:Name="SeekBar" Minimum="0" Maximum="1" SmallChange="5" LargeChange="15"
+                        Style="{StaticResource PreviewTimelineSlider}"
                         IsMoveToPointEnabled="True" IsEnabled="False" ValueChanged="OnSeekChanged"
                         PreviewMouseLeftButtonDown="OnScrubStarted" PreviewMouseLeftButtonUp="OnScrubFinished"
                         LostMouseCapture="OnScrubFinished" AutomationProperties.Name="ตำแหน่งเวลาของคลิปรวม"

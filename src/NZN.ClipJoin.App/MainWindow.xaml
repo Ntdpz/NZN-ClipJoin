@@ -67,7 +67,7 @@
                                 <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding ToolsReady}" Value="True">
-                                        <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                                        <Setter Property="Fill" Value="{DynamicResource ReadyBrush}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -76,7 +76,8 @@
                     <TextBlock Text="FFmpeg" Style="{StaticResource Caption}" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
-                    <Image Source="{StaticResource ClipJoinLogo}" Width="36" Height="36" Margin="0,0,10,0" />
+                    <Image Source="{StaticResource ClipJoinLogo}" Width="44" Height="44" Margin="0,0,12,0"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
                     <TextBlock Text="NZN-ClipJoin" Style="{StaticResource WorkspaceTitle}" VerticalAlignment="Center" />
                 </StackPanel>
             </DockPanel>

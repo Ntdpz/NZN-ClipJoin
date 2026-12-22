@@ -8,32 +8,14 @@
         <ResourceDictionary.MergedDictionaries>
             <ResourceDictionary Source="Themes/Light.xaml" />
             <ResourceDictionary Source="Assets/Glyphs.xaml" />
+            <ResourceDictionary Source="Assets/Brand.xaml" />
         </ResourceDictionary.MergedDictionaries>
-        <SolidColorBrush x:Key="VideoMatteBrush" Color="#0E1011" />
-        <SolidColorBrush x:Key="MatteInkBrush" Color="#C5CBD0" />
+        <SolidColorBrush x:Key="VideoMatteBrush" Color="#100D15" />
+        <SolidColorBrush x:Key="MatteInkBrush" Color="#D7CCE0" />
         <FontFamily x:Key="AppFont">Leelawadee UI, Segoe UI</FontFamily>
         <FontFamily x:Key="DisplayFont">Leelawadee UI, Segoe UI</FontFamily>
         <FontFamily x:Key="PathFont">Consolas, Leelawadee UI, Segoe UI</FontFamily>
         <BooleanToVisibilityConverter x:Key="ShowWhenTrue" />
-
-        <DrawingImage x:Key="ClipJoinLogo">
-            <DrawingImage.Drawing>
-                <DrawingGroup>
-                    <GeometryDrawing Brush="#263D32">
-                        <GeometryDrawing.Pen>
-                            <Pen Brush="#3C5B4B" Thickness="1" />
-                        </GeometryDrawing.Pen>
-                        <GeometryDrawing.Geometry>
-                            <RectangleGeometry Rect="0.5,0.5,63,63" RadiusX="14.5" RadiusY="14.5" />
-                        </GeometryDrawing.Geometry>
-                    </GeometryDrawing>
-                    <GeometryDrawing Brush="#CDF2DC"
-                                     Geometry="M 16,15 H 23 L 33,27.8 L 27.9,32.9 L 22,25.1 V 47 Q 22,49 20,49 H 16 Q 14,49 14,47 V 40 H 17 V 35 H 14 V 27 H 17 V 22 H 14 V 17 Q 14,15 16,15 Z" />
-                    <GeometryDrawing Brush="#A6D7B7"
-                                     Geometry="M 48,49 H 41 L 31,36.2 L 36.1,31.1 L 42,38.9 V 17 Q 42,15 44,15 H 48 Q 50,15 50,17 V 24 H 47 V 29 H 50 V 37 H 47 V 42 H 50 V 47 Q 50,49 48,49 Z" />
-                </DrawingGroup>
-            </DrawingImage.Drawing>
-        </DrawingImage>
 
         <Style x:Key="AppWindow" TargetType="Window">
             <Setter Property="Background" Value="{DynamicResource CanvasBrush}" />

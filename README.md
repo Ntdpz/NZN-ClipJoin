@@ -2,6 +2,8 @@
 
 **English** · [ภาษาไทย](README.th.md)
 
+<img src="docs/logo.png" alt="NZN-ClipJoin owl and play symbol" width="88" />
+
 NZN-ClipJoin is a Windows desktop app that joins the files from a split GoPro HERO7 recording into a single MP4. Open a folder on an SD card or local drive, preview the chapters in order, and join them with FFmpeg stream copy to preserve the original video and audio quality. The entire workflow runs offline.
 
 ![NZN-ClipJoin showing the recording list, preview, and chapter filmstrip](docs/screenshot.png)
@@ -12,11 +14,11 @@ NZN-ClipJoin is a Windows desktop app that joins the files from a split GoPro HE
 - Browse thumbnails, play recordings, and preview chapter transitions in the main window. The recording you preview is independent of the boxes you check for merging.
 - Queue several recordings at once and monitor progress, bytes written, throughput, and estimated time remaining. You can stop the queue while it runs.
 - Check available space and validate the finished file before saving. The app skips existing output names and reports the outcome of each recording.
-- Use the Thai interface in light or dark mode. Hover over an icon to see its action.
+- Use the Thai interface in light or dark mode, with a violet palette inspired by the Ntdpz channel. Hover over an icon to see its action.
 
 ## Install and run
 
-The Windows x64 packages for **1.3.0** include the .NET Desktop Runtime, FFmpeg, and FFprobe. Build all three with the [Windows packaging guide](docs/windows-packages.md). The output folder is `dist/windows-x64/`.
+The Windows x64 packages for **1.3.1** include the .NET Desktop Runtime, FFmpeg, and FFprobe. Build all three with the [Windows packaging guide](docs/windows-packages.md). The output folder is `dist/windows-x64/`.
 
 | Download | How to use it |
 | --- | --- |
@@ -46,7 +48,7 @@ NZN-ClipJoin/
 1. Drop the folder containing your clips onto the window, or use the folder icon beside the source field. For a GoPro SD card, select the folder that directly contains the MP4 files, such as `E:\DCIM\100GOPRO`.
 2. Click a thumbnail on the left to load the preview on the right, then press Play. Click a chapter in the filmstrip to jump to its start. The marks on the timeline show the chapter boundaries.
 3. To check a transition, select the second chapter or any later chapter and press the transition preview icon at the right end of the timeline.
-4. Check the recordings to join. Select an existing output folder separate from the source folder, then click the green merge button (**รวมวิดีโอ**).
+4. Check the recordings to join. Select an existing output folder separate from the source folder, then click **รวมวิดีโอ** (Merge videos).
 5. Once the queue finishes, use the document icon to see the results or the open-folder icon to find the output files, such as `GoPro_2833.mp4`.
 
 [Quick-start guide in Thai](docs/usage.md) · [Interface design notes](design.md)
