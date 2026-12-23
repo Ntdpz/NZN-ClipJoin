@@ -4,7 +4,7 @@ The desktop workspace keeps source and output paths above a recording browser an
 
 | Element | Treatment |
 | --- | --- |
-| Logo | Draw a violet owl with angular eyes and a play triangle for ClipJoin. The Ntdpz channel artwork informs the palette. The workspace, Windows icon, and installer use the ClipJoin mark. |
+| Logo | Center a two-tone violet owl with a play symbol on a dark rounded background without an outline. Use the same mark in the workspace, Windows icon, and installer. |
 | Theme | Use violet `#8106AE` on light surfaces and lilac `#D48DFF` on dark surfaces for the primary action, focus, selection, and timeline. Keep FFmpeg readiness green. |
 | Type | Leelawadee UI with Segoe UI fallback. Use 16–18 DIP for controls, 14 DIP for supporting text, and 20–24 DIP for names and headings. |
 | Layout | Keep both folder paths above the split workspace. The browser uses a cover, recording ID, chapter count, and input size. |

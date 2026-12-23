@@ -3,21 +3,19 @@
     <DrawingImage x:Key="ClipJoinLogo">
         <DrawingImage.Drawing>
             <DrawingGroup>
-                <GeometryDrawing Brush="#190E23">
-                    <GeometryDrawing.Pen>
-                        <Pen Brush="#9862B8" Thickness="2" />
-                    </GeometryDrawing.Pen>
+                <GeometryDrawing Brush="#141025">
                     <GeometryDrawing.Geometry>
-                        <RectangleGeometry Rect="1,1,62,62" RadiusX="14" RadiusY="14" />
+                        <RectangleGeometry Rect="0,0,64,64" RadiusX="15" RadiusY="15" />
                     </GeometryDrawing.Geometry>
                 </GeometryDrawing>
-                <GeometryDrawing Brush="#AA45E1"
-                                 Geometry="M 10,11 L 21,17 Q 32,12 43,17 L 54,11 L 52,34 Q 50,47 32,55 Q 14,47 12,34 Z" />
-                <GeometryDrawing Brush="#32134A"
-                                 Geometry="M 15,20 L 31,25 Q 32,26 33,25 L 49,20 L 47,32 Q 45,39 36,36 L 32,33 L 28,36 Q 19,39 17,32 Z" />
-                <GeometryDrawing Brush="#F8E9FF"
-                                 Geometry="M 18,23 L 28,27 Q 27,32 23,31 Q 19,30 18,23 Z M 46,23 Q 45,30 41,31 Q 37,32 36,27 Z" />
-                <GeometryDrawing Brush="#F3CAFF" Geometry="M 29,36.5 L 39,42.5 L 29,48.5 Z" />
+                <GeometryDrawing Brush="#9257EF"
+                                 Geometry="M 11,18 Q 11,15 14,16.5 L 28.5,24 Q 30,24.8 30,26.7 V 29 Q 30,30.8 28.4,30 L 17.5,24.6 V 32.5 C 17.5,39 21.2,43.2 27.2,45.2 Q 28,45.5 28,46.4 V 49 Q 28,50.4 26.6,50.1 C 16.9,48 11,41.3 11,32.5 Z" />
+                <GeometryDrawing Brush="#C59AFF"
+                                 Geometry="M 53,18 Q 53,15 50,16.5 L 35.5,24 Q 34,24.8 34,26.7 V 29 Q 34,30.8 35.6,30 L 46.5,24.6 V 32.5 C 46.5,39 42.8,43.2 36.8,45.2 Q 36,45.5 36,46.4 V 49 Q 36,50.4 37.4,50.1 C 47.1,48 53,41.3 53,32.5 Z" />
+                <GeometryDrawing Brush="#F3E7FF"
+                                 Geometry="M 19.7,29.8 L 27.9,32.3 C 27.5,35.1 26,36.4 23.9,36.1 C 21.5,35.8 19.7,33.5 19.7,29.8 Z M 44.3,29.8 L 36.1,32.3 C 36.5,35.1 38,36.4 40.1,36.1 C 42.5,35.8 44.3,33.5 44.3,29.8 Z" />
+                <GeometryDrawing Brush="#F3E7FF"
+                                 Geometry="M 28.8,36.7 Q 28.8,35.2 30.1,35.9 L 37.6,40.1 Q 39,40.9 37.6,41.7 L 30.1,45.9 Q 28.8,46.6 28.8,45.1 Z" />
             </DrawingGroup>
         </DrawingImage.Drawing>
     </DrawingImage>

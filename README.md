@@ -2,7 +2,7 @@
 
 **English** · [ภาษาไทย](README.th.md)
 
-<img src="docs/logo.png" alt="NZN-ClipJoin owl and play symbol" width="88" />
+<img src="docs/logo.png" alt="NZN-ClipJoin logo with a two-tone violet owl and a play symbol on a dark background" width="88" />
 
 NZN-ClipJoin is an open-source Windows desktop app that joins the files from a split GoPro HERO7 recording into a single MP4. Open a folder on an SD card or local drive, preview the chapters in order, and join them with FFmpeg stream copy to preserve the original video and audio quality. The entire workflow runs offline.
 
