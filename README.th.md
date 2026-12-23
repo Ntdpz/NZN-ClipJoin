@@ -18,7 +18,7 @@
 
 ## ติดตั้งและเปิดแอป
 
-แพ็กเกจรุ่น **1.3.1** สำหรับ Windows x64 มี .NET Desktop Runtime, FFmpeg และ FFprobe มาในตัว สร้างทั้งสามแบบได้ตามคู่มือ ผลลัพธ์อยู่ที่ `dist/windows-x64/` [คู่มือสร้างแพ็กเกจ Windows](docs/windows-packages.md)
+ดูไฟล์ดาวน์โหลดสำหรับ Windows x64 ที่ [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases) หากยังไม่มีแพ็กเกจ ให้สร้างเองตาม [คู่มือสร้างแพ็กเกจ Windows](docs/windows-packages.md) แล้วเปิดไฟล์จาก `dist/windows-x64/` ทั้งสามแพ็กเกจมี .NET Desktop Runtime, FFmpeg และ FFprobe มาในตัว
 
 | ไฟล์ | วิธีเปิดใช้ |
 | --- | --- |
@@ -82,9 +82,11 @@ NZN-ClipJoin/
 
 ใช้ **C# และ .NET 10** โดยหน้าต่างเดสก์ท็อปเขียนด้วย **WPF/XAML** ส่วน FFmpeg และ FFprobe ทำงานเป็นโปรแกรมแยก ชุดทดสอบใช้ xUnit
 
-ติดตั้ง .NET 10 SDK บน Windows แล้วเปิด PowerShell ที่โฟลเดอร์โปรเจกต์ เปลี่ยนพาธ FFmpeg ให้ตรงกับเครื่อง [ดาวน์โหลด .NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+ติดตั้ง .NET 10 SDK และ Git บน Windows จากนั้นเปิด PowerShell เพื่อโคลนโปรเจกต์ เปลี่ยนพาธ FFmpeg ให้ชี้ไปยังโฟลเดอร์ที่มีทั้ง `ffmpeg.exe` และ `ffprobe.exe` [ดาวน์โหลด .NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
 ```powershell
+git clone https://github.com/Ntdpz/NZN-ClipJoin.git
+cd NZN-ClipJoin
 $env:NZN_CLIPJOIN_FFMPEG_DIR = 'C:\ffmpeg\bin'
 dotnet build NZN-ClipJoin.slnx -c Release
 dotnet run --project src/NZN.ClipJoin.App -c Release
@@ -104,7 +106,7 @@ dotnet run --project src/NZN.ClipJoin.App -c Release
 | [Core](src/NZN.ClipJoin.Core) | อ่านชื่อไฟล์ จัดกลุ่ม วางแผนชื่อผลลัพธ์ ควบคุมคิว และคำนวณตำแหน่งบนแถบเวลา |
 | [Infrastructure](src/NZN.ClipJoin.Infrastructure) | เรียก FFmpeg และ FFprobe อ่านภาพย่อ ตรวจพื้นที่ปลายทาง เขียนและตรวจไฟล์ผลลัพธ์ |
 | [Tests](tests/NZN.ClipJoin.Tests) | เทสต์ชื่อไฟล์ การจัดกลุ่ม แถบเวลา และงานรวมวิดีโอด้วยไฟล์ทดสอบ |
-| [scripts](scripts) | สคริปต์สร้างแพ็กเกจ Portable สำหรับ Windows x64 |
+| [scripts](scripts) | สคริปต์สร้างแพ็กเกจ Windows x64 และบิลด์ FFmpeg |
 
 ตัวอย่างเรียกใช้ Core เพื่ออ่านรายการตอนตามลำดับ
 
@@ -170,6 +172,11 @@ dotnet test NZN-ClipJoin.slnx -c Release
 | พรีวิวไม่ขึ้นหรือเล่นไม่ได้ | ลองเปิดไฟล์ต้นฉบับในตัวเล่นของ Windows และตรวจตัวถอดรหัสของไฟล์นั้น งานรวมใช้ FFmpeg และรายงานผลแยกในแอป |
 | รวมเสร็จแต่ไม่มีไฟล์ใหม่ | กดไอคอนเอกสารเพื่อดูผลการรวม อาจพบชื่อไฟล์ซ้ำ พื้นที่ไม่พอ หรือคลิปในกลุ่มมีสตรีมต่างกัน |
 | ผลลัพธ์ใหญ่เกินขนาดไฟล์ที่รองรับ | ใช้ปลายทางแบบ NTFS หรือ exFAT หากไฟล์ที่รวมจะมีขนาดประมาณ 4 GiB ขึ้นไปและปลายทางเดิมเป็น FAT32 |
+
+## ร่วมพัฒนา
+
+- แจ้งบั๊กหรือเสนอฟีเจอร์ผ่าน [GitHub Issues](https://github.com/Ntdpz/NZN-ClipJoin/issues) หากพบปัญหาตอนรวมวิดีโอหรือเล่นพรีวิว ให้ระบุเวอร์ชันแอป เวอร์ชัน Windows ตัวอย่างชื่อไฟล์ และขั้นตอนที่ทำให้เกิดปัญหา
+- หากต้องการส่งโค้ด ให้ fork โปรเจกต์ สร้าง branch และรันชุดทดสอบตามคำสั่งด้านบน จากนั้นเปิด [Pull Request](https://github.com/Ntdpz/NZN-ClipJoin/pulls) พร้อมอธิบายสิ่งที่แก้และวิธีทดสอบ
 
 ## สัญญาอนุญาต
 

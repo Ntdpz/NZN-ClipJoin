@@ -4,7 +4,7 @@
 
 <img src="docs/logo.png" alt="NZN-ClipJoin owl and play symbol" width="88" />
 
-NZN-ClipJoin is a Windows desktop app that joins the files from a split GoPro HERO7 recording into a single MP4. Open a folder on an SD card or local drive, preview the chapters in order, and join them with FFmpeg stream copy to preserve the original video and audio quality. The entire workflow runs offline.
+NZN-ClipJoin is an open-source Windows desktop app that joins the files from a split GoPro HERO7 recording into a single MP4. Open a folder on an SD card or local drive, preview the chapters in order, and join them with FFmpeg stream copy to preserve the original video and audio quality. The entire workflow runs offline.
 
 ![NZN-ClipJoin showing the recording list, preview, and chapter filmstrip](docs/screenshot.png)
 
@@ -18,7 +18,7 @@ NZN-ClipJoin is a Windows desktop app that joins the files from a split GoPro HE
 
 ## Install and run
 
-The Windows x64 packages for **1.3.1** include the .NET Desktop Runtime, FFmpeg, and FFprobe. Build all three with the [Windows packaging guide](docs/windows-packages.md). The output folder is `dist/windows-x64/`.
+Check [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases) for Windows x64 downloads. If no packages are listed, follow the [Windows packaging guide](docs/windows-packages.md) to build them under `dist/windows-x64/`. All three packages include the .NET Desktop Runtime, FFmpeg, and FFprobe.
 
 | Download | How to use it |
 | --- | --- |
@@ -80,9 +80,11 @@ The app writes to a temporary file in the output folder, validates it with FFpro
 
 The desktop app uses **C#**, **.NET 10**, and **WPF/XAML**. FFmpeg and FFprobe run as separate executables. The test suite uses xUnit.
 
-Install the .NET 10 SDK on Windows and open PowerShell in the project directory. Set the FFmpeg path to the folder containing both tools. [Download the .NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+Install the .NET 10 SDK and Git on Windows. In PowerShell, clone the repository and set the FFmpeg path to the folder containing both `ffmpeg.exe` and `ffprobe.exe`. [Download the .NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
 ```powershell
+git clone https://github.com/Ntdpz/NZN-ClipJoin.git
+cd NZN-ClipJoin
 $env:NZN_CLIPJOIN_FFMPEG_DIR = 'C:\ffmpeg\bin'
 dotnet build NZN-ClipJoin.slnx -c Release
 dotnet run --project src/NZN.ClipJoin.App -c Release
@@ -102,7 +104,7 @@ The tools directory saved in Settings takes precedence over `NZN_CLIPJOIN_FFMPEG
 | [Core](src/NZN.ClipJoin.Core) | Filename parsing, recording grouping, output naming, queue control, and timeline calculations. |
 | [Infrastructure](src/NZN.ClipJoin.Infrastructure) | FFmpeg and FFprobe process calls, thumbnails, output capacity checks, and file writing and validation. |
 | [Tests](tests/NZN.ClipJoin.Tests) | Filename, grouping, timeline, and media integration tests. |
-| [scripts](scripts) | Packaging script for the Windows x64 portable build. |
+| [scripts](scripts) | Windows x64 packaging and FFmpeg build scripts. |
 
 Use the Core library to read recording groups and their chapter counts.
 
@@ -168,6 +170,11 @@ The script creates `dist/NZN-ClipJoin-win-x64.zip` and `dist/portable-win-x64/NZ
 | A preview does not play | Try opening the source file in a Windows media player and check whether the required decoder is available. The app reports FFmpeg merge results separately. |
 | The queue finishes with no new files | Open the results to check for existing output names, insufficient storage, or incompatible streams. |
 | The estimated output is too large for FAT32 | Select an NTFS or exFAT output drive for files around 4 GiB or larger. |
+
+## Contributing
+
+- Report bugs or suggest features in [GitHub Issues](https://github.com/Ntdpz/NZN-ClipJoin/issues). For a merge or preview bug, include the app version, Windows version, example filenames, and steps to reproduce it.
+- To submit a change, fork the repository, create a branch, and run the test command above. Open a [pull request](https://github.com/Ntdpz/NZN-ClipJoin/pulls) describing the change and how you verified it.
 
 ## License
 
