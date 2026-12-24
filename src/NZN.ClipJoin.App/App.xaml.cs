@@ -10,8 +10,17 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        if (UpdateRunner.TryRun(e.Args))
+        {
+            Shutdown();
+            return;
+        }
+
         ApplyTheme(ClipJoinSettings.Load().Theme);
         base.OnStartup(e);
+        MainWindow = new MainWindow();
+        MainWindow.Show();
+        _ = UpdateRunner.CleanHelperAsync();
     }
 
     public void ApplyTheme(AppTheme theme)

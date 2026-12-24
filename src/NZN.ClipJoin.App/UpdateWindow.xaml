@@ -1,0 +1,32 @@
+<Window x:Class="NZN.ClipJoin.App.UpdateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NZN-ClipJoin Update" Style="{StaticResource AppWindow}"
+        Width="420" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24">
+        <TextBlock Text="พบเวอร์ชันใหม่" Style="{StaticResource SectionTitle}" Margin="0,0,0,14" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="เวอร์ชันปัจจุบัน" Style="{StaticResource Muted}" />
+                <TextBlock x:Name="PreviousVersion" FontSize="20" FontWeight="SemiBold" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="เวอร์ชันใหม่" Style="{StaticResource Muted}" />
+                <TextBlock x:Name="NewVersion" FontSize="20" FontWeight="SemiBold" />
+            </StackPanel>
+        </Grid>
+        <TextBlock x:Name="Package" Margin="0,12,0,0" Style="{StaticResource Muted}" TextWrapping="Wrap" />
+        <TextBlock x:Name="Status" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+        <ProgressBar x:Name="Progress" Height="4" Margin="0,8,0,0" IsIndeterminate="True" Visibility="Collapsed" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="CancelUpdate" Content="ปิด" IsCancel="True" Margin="0,0,8,0" />
+            <Button x:Name="ApplyUpdate" Content="Update &amp; restart" IsDefault="True" Click="OnApply"
+                    Style="{StaticResource PrimaryButton}" />
+        </StackPanel>
+    </StackPanel>
+</Window>

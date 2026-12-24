@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.IO;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -12,6 +13,8 @@ namespace NZN.ClipJoin.App;
 
 public partial class MainWindow : Window
 {
+    private static readonly HttpClient UpdateHttp = new();
+    private bool _checkingUpdates;
     private readonly MainViewModel _model;
     private bool _closingAfterCancel;
     private CancellationTokenSource? _coverLoad;
@@ -22,10 +25,13 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AppVersion.Text = $"v{UpdateRunner.CurrentVersion}";
         _model = new MainViewModel(ConfirmTrackRemovalAsync);
         DataContext = _model;
         _model.PropertyChanged += OnModelChanged;
         string[] args = Environment.GetCommandLineArgs();
+        if (args is [_, "--update-ready", var signal])
+            ContentRendered += (_, _) => UpdateRunner.SignalReady(signal);
         if (args is [_, "--folders", var source, var output])
         {
             Loaded += async (_, _) =>
@@ -39,6 +45,49 @@ public partial class MainWindow : Window
                     _model.ChooseOutput(output);
                 }
             };
+        }
+    }
+
+    static MainWindow()
+    {
+        UpdateHttp.DefaultRequestHeaders.UserAgent.ParseAdd($"NZN-ClipJoin/{UpdateRunner.CurrentVersion}");
+        UpdateHttp.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+    }
+
+    private async void OnCheckUpdates(object sender, RoutedEventArgs e)
+    {
+        if (_checkingUpdates || !_model.CanEdit)
+            return;
+
+        _checkingUpdates = true;
+        CheckUpdates.Content = "Checking…";
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            var updates = new GitHubUpdates(UpdateHttp);
+            bool installed = UpdateRunner.IsInstalled;
+            ReleaseUpdate? release = await updates.CheckAsync(UpdateRunner.CurrentVersion, installed, timeout.Token);
+            if (!IsLoaded)
+                return;
+            if (release is null)
+                MessageBox.Show(this, $"ยังไม่พบรุ่นใหม่สำหรับ v{UpdateRunner.CurrentVersion}", Title,
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            else if (_model.CanEdit && new UpdateWindow(updates, release, installed) { Owner = this }.ShowDialog() == true)
+                Close();
+            else if (!_model.CanEdit)
+                MessageBox.Show(this, "รอให้งานปัจจุบันเสร็จแล้วตรวจอัปเดตอีกครั้ง", Title,
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception error)
+        {
+            if (IsLoaded)
+                MessageBox.Show(this, $"ตรวจอัปเดตไม่สำเร็จ\n\n{error.Message}", Title,
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally
+        {
+            CheckUpdates.Content = "Check for updates";
+            _checkingUpdates = false;
         }
     }
 
