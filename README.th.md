@@ -18,13 +18,13 @@
 
 ## ติดตั้งและเปิดแอป
 
-ดูไฟล์ดาวน์โหลดสำหรับ Windows x64 ที่ [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases) หากยังไม่มีแพ็กเกจ ให้สร้างเองตาม [คู่มือสร้างแพ็กเกจ Windows](docs/windows-packages.md) แล้วเปิดไฟล์จาก `dist/windows-x64/` ทั้งสามแพ็กเกจมี .NET Desktop Runtime, FFmpeg และ FFprobe มาในตัว
+ดูไฟล์ดาวน์โหลดสำหรับ Windows x64 ที่ [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest) หากยังไม่มีแพ็กเกจ ให้สร้างเองตาม [คู่มือสร้างแพ็กเกจ Windows](docs/windows-packages.md) แล้วเปิดไฟล์จาก `dist/windows-x64/` ทั้งสามแพ็กเกจมี .NET Desktop Runtime, FFmpeg และ FFprobe มาในตัว
 
-| ไฟล์ | วิธีเปิดใช้ |
+| ดาวน์โหลด | วิธีเปิดใช้ |
 | --- | --- |
-| `NZN-ClipJoin-Run-win-x64.exe` | ดับเบิลคลิกเพื่อเปิดแอป ครั้งแรกโปรแกรมจะแตกไฟล์ไว้ในโฟลเดอร์ของผู้ใช้ Windows ให้เอง |
-| `NZN-ClipJoin-Setup-win-x64.exe` | ติดตั้งสำหรับบัญชี Windows ที่ใช้อยู่ แล้วเปิดจากเมนู Start ถอนการติดตั้งได้ที่ **Settings → Apps → Installed apps** |
-| `NZN-ClipJoin-Portable-win-x64.zip` | แตก ZIP ทั้งชุดลงในโฟลเดอร์ที่เขียนไฟล์ได้ แล้วเปิด `NZN-ClipJoin.exe` โดยเก็บโฟลเดอร์ `tools` ไว้ข้างแอป |
+| [NZN-ClipJoin-Run-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Run-win-x64.exe) | ดับเบิลคลิกเพื่อเปิดแอป ครั้งแรกโปรแกรมจะแตกไฟล์ไว้ในโฟลเดอร์ของผู้ใช้ Windows ให้เอง |
+| [NZN-ClipJoin-Setup-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Setup-win-x64.exe) | ติดตั้งสำหรับบัญชี Windows ที่ใช้อยู่ แล้วเปิดจากเมนู Start ถอนการติดตั้งได้ที่ **Settings → Apps → Installed apps** |
+| [NZN-ClipJoin-Portable-win-x64.zip](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Portable-win-x64.zip) | แตก ZIP ทั้งชุดลงในโฟลเดอร์ที่เขียนไฟล์ได้ แล้วเปิด `NZN-ClipJoin.exe` โดยเก็บโฟลเดอร์ `tools` ไว้ข้างแอป |
 
 ### ZIP Portable สำหรับใช้กับ FFmpeg ที่ติดตั้งเอง
 

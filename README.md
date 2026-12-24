@@ -18,13 +18,13 @@ NZN-ClipJoin is an open-source Windows desktop app that joins the files from a s
 
 ## Install and run
 
-Check [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases) for Windows x64 downloads. If no packages are listed, follow the [Windows packaging guide](docs/windows-packages.md) to build them under `dist/windows-x64/`. All three packages include the .NET Desktop Runtime, FFmpeg, and FFprobe.
+Check [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest) for Windows x64 downloads. If no packages are listed, follow the [Windows packaging guide](docs/windows-packages.md) to build them under `dist/windows-x64/`. All three packages include the .NET Desktop Runtime, FFmpeg, and FFprobe.
 
 | Download | How to use it |
 | --- | --- |
-| `NZN-ClipJoin-Run-win-x64.exe` | Double-click to open. The launcher prepares its files under your Windows profile on first use. |
-| `NZN-ClipJoin-Setup-win-x64.exe` | Install for your Windows account, then open NZN-ClipJoin from Start. Uninstall from **Settings → Apps → Installed apps**. |
-| `NZN-ClipJoin-Portable-win-x64.zip` | Extract the whole ZIP into a writable folder, then open `NZN-ClipJoin.exe`. Keep the `tools` folder beside it. |
+| [NZN-ClipJoin-Run-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Run-win-x64.exe) | Double-click to open. The launcher prepares its files under your Windows profile on first use. |
+| [NZN-ClipJoin-Setup-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Setup-win-x64.exe) | Install for your Windows account, then open NZN-ClipJoin from Start. Uninstall from **Settings → Apps → Installed apps**. |
+| [NZN-ClipJoin-Portable-win-x64.zip](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Portable-win-x64.zip) | Extract the whole ZIP into a writable folder, then open `NZN-ClipJoin.exe`. Keep the `tools` folder beside it. |
 
 ### Portable ZIP with your own FFmpeg
 
