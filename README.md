@@ -2,7 +2,7 @@
 
 **English** · [ภาษาไทย](README.th.md)
 
-<img src="docs/logo.png" alt="NZN-ClipJoin logo with a two-tone violet owl and a play symbol on a dark background" width="88" />
+<img src="docs/logo.png" alt="NZN-ClipJoin logo with a two-tone pink owl and a play symbol on a dark background" width="88" />
 
 NZN-ClipJoin is an open-source Windows desktop app that joins the files from a split GoPro HERO7 recording into a single MP4. Open a folder on an SD card or local drive, preview the chapters in order, and join them with FFmpeg stream copy to preserve the original video and audio quality. The entire workflow runs offline.
 
@@ -14,7 +14,7 @@ NZN-ClipJoin is an open-source Windows desktop app that joins the files from a s
 - Browse thumbnails, play recordings, and preview chapter transitions in the main window. The recording you preview is independent of the boxes you check for merging.
 - Queue several recordings at once and monitor progress, bytes written, throughput, and estimated time remaining. You can stop the queue while it runs.
 - Check available space and validate the finished file before saving. The app skips existing output names and reports the outcome of each recording.
-- Use the Thai interface in light or dark mode, with a violet palette inspired by the Ntdpz channel. Hover over an icon to see its action.
+- Use the Thai interface in light or dark mode, with a pink accent palette. Hover over an icon to see its action.
 
 ## Install and run
 

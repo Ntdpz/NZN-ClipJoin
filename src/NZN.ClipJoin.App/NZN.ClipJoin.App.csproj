@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>NZN-ClipJoin</AssemblyName>
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <ApplicationIcon>Assets\NZN-ClipJoin.ico</ApplicationIcon>
     <RootNamespace>NZN.ClipJoin.App</RootNamespace>
   </PropertyGroup>

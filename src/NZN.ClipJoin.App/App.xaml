@@ -10,8 +10,8 @@
             <ResourceDictionary Source="Assets/Glyphs.xaml" />
             <ResourceDictionary Source="Assets/Brand.xaml" />
         </ResourceDictionary.MergedDictionaries>
-        <SolidColorBrush x:Key="VideoMatteBrush" Color="#100D15" />
-        <SolidColorBrush x:Key="MatteInkBrush" Color="#D7CCE0" />
+        <SolidColorBrush x:Key="VideoMatteBrush" Color="#0C0B10" />
+        <SolidColorBrush x:Key="MatteInkBrush" Color="#D9D0DE" />
         <FontFamily x:Key="AppFont">Leelawadee UI, Segoe UI</FontFamily>
         <FontFamily x:Key="DisplayFont">Leelawadee UI, Segoe UI</FontFamily>
         <FontFamily x:Key="PathFont">Consolas, Leelawadee UI, Segoe UI</FontFamily>
