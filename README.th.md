@@ -1,6 +1,6 @@
 # NZN-ClipJoin
 
-[English](README.md) · **ภาษาไทย**
+[หน้าหลัก](README.md) · [English](README.en.md) · **ภาษาไทย**
 
 <img src="docs/logo.png" alt="โลโก้ NZN-ClipJoin รูปนกฮูกสีชมพูสองโทนพร้อมสัญลักษณ์เล่นวิดีโอบนพื้นหลังสีเข้ม" width="88" />
 
