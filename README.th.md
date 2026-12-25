@@ -1,32 +1,85 @@
-# NZN-ClipJoin
+<div align="center">
+  <img src="assets/cover.png" alt="ปก NZN-ClipJoin พร้อมโลโก้นกฮูกและภาพหน้าหลักของแอป" width="100%" />
 
-[หน้าหลัก](README.md) · [English](README.en.md) · **ภาษาไทย**
+  <br /><br />
 
-<img src="docs/logo.png" alt="โลโก้ NZN-ClipJoin รูปนกฮูกสีชมพูสองโทนพร้อมสัญลักษณ์เล่นวิดีโอบนพื้นหลังสีเข้ม" width="88" />
+  <h1>NZN-ClipJoin</h1>
+  <p><b>รวมคลิป GoPro HERO7 ที่ถูกแบ่งเป็นหลายตอนให้เป็น MP4 ไฟล์เดียวบน Windows</b></p>
+  <p><b>ภาษาไทย</b> · <a href="README.md" hreflang="en">English</a></p>
 
-แอปเดสก์ท็อป Windows สำหรับรวมคลิป GoPro HERO7 ที่กล้องแบ่งเป็นหลายไฟล์ ให้กลับมาเป็นวิดีโอหนึ่งไฟล์ต่อการบันทึกหนึ่งครั้ง เลือกโฟลเดอร์จากการ์ด SD หรือจากเครื่อง ดูคลิปตามลำดับในหน้าหลัก แล้วรวมแบบ Stream Copy เพื่อเก็บคุณภาพวิดีโอและเสียงจากต้นฉบับ ทุกขั้นตอนทำงานบนเครื่องแบบออฟไลน์
+  <p>
+    <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases/latest">
+      <img src="https://img.shields.io/github/v/release/Ntdpz/NZN-ClipJoin?style=for-the-badge&amp;label=Version&amp;color=ff6b6b" alt="Latest Version" />
+    </a>
+    <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases">
+      <img src="https://img.shields.io/github/downloads/Ntdpz/NZN-ClipJoin/total?style=for-the-badge&amp;label=Downloads&amp;color=1dd1a1" alt="Total Downloads" />
+    </a>
+    <img src="https://img.shields.io/badge/Free-100%25_Open_Source-48dbfb?style=for-the-badge" alt="Free and open source" />
+  </p>
 
-![หน้าหลัก NZN-ClipJoin แสดงรายการคลิป พรีวิว และแถบภาพตามลำดับตอน](docs/screenshot.png)
+  <br />
 
-## ความสามารถหลัก
+  <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases/latest">
+    <img src="assets/btn-download-nzn.png" height="80" alt="Download Latest Version" />
+  </a>
 
-- จัดกลุ่มไฟล์ GoPro ตามชื่อและเรียงตอนให้อัตโนมัติ พร้อมแจ้งตอนที่ขาดหรือซ้ำ
-- ดูภาพย่อ เล่นพรีวิว และเลื่อนไปยังรอยต่อของคลิปได้จากหน้าหลัก การคลิกดูคลิปแยกจากการติ๊กรายการเข้าคิว
-- รวมหลายรายการในคิวเดียว ดูความคืบหน้า ขนาดที่เขียน ความเร็ว และเวลาที่เหลือโดยประมาณ พร้อมปุ่มยกเลิก
-- ตรวจพื้นที่ปลายทางและผลลัพธ์ก่อนบันทึก ข้ามไฟล์ชื่อซ้ำ และแสดงผลแยกรายการ
-- ใช้หน้าจอภาษาไทยในธีมสว่างหรือมืด พร้อมสีเน้นชมพูอมม่วง ชี้เมาส์ที่ไอคอนเพื่อดูชื่อคำสั่ง
+  <p>
+    <sub>กดปุ่มด้านบนเพื่อดาวน์โหลดเวอร์ชันล่าสุดฟรี • <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases">ดูเวอร์ชันเก่าทั้งหมด</a></sub>
+  </p>
+</div>
 
-## ติดตั้งและเปิดแอป
+---
 
-ดูไฟล์ดาวน์โหลดสำหรับ Windows x64 ที่ [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest) หากยังไม่มีแพ็กเกจ ให้สร้างเองตาม [คู่มือสร้างแพ็กเกจ Windows](docs/windows-packages.md) แล้วเปิดไฟล์จาก `dist/windows-x64/` ทั้งสามแพ็กเกจมี .NET Desktop Runtime, FFmpeg และ FFprobe มาในตัว
+## 🖥️ ตัวอย่างหน้าตาแอป (Screenshots)
 
-| ดาวน์โหลด | วิธีเปิดใช้ |
+<div align="center">
+  <img src="assets/screen-1.png" width="240" alt="หน้าหลักแสดงรายการคลิป GoPro พรีวิว และแถบลำดับตอน" />
+  &nbsp;
+  <img src="assets/screen-2.png" width="240" alt="หน้าตั้งค่าสำหรับเลือกธีม โฟลเดอร์ FFmpeg และตัวเลือกละแทร็ก" />
+  &nbsp;
+  <img src="assets/screen-3.png" width="240" alt="หน้าต่างยืนยันการละแทร็ก Timecode และ SOS ก่อนรวมคลิป" />
+</div>
+
+---
+
+## ✨ แอปนี้ทำอะไรได้บ้าง? (Features)
+
+* **จัดกลุ่มและเรียงตอนอัตโนมัติ:** อ่านชื่อไฟล์ GoPro แบบ `GH` และ `GX` พร้อมแจ้งตอนที่ขาดหรือซ้ำ
+* **พรีวิวก่อนรวม:** เปิดดูคลิปตามลำดับและลองเล่นข้ามรอยต่อระหว่างตอน
+* **รวมหลายรายการในคิวเดียว:** ใช้ FFmpeg แบบ Stream Copy เพื่อคงคุณภาพภาพและเสียงเดิม พร้อมแสดงความคืบหน้าและตรวจไฟล์ก่อนบันทึก
+* **ใช้งานฟรี 100%:** ดาวน์โหลดและใช้รวมคลิปได้ฟรี การพรีวิวและรวมวิดีโอทำงานบนเครื่องโดยไม่ต้องต่ออินเทอร์เน็ต
+
+---
+
+## 📥 วิธีดาวน์โหลดและติดตั้ง (How to Install)
+
+รองรับ Windows x64 ทั้งสามแพ็กเกจรวม .NET Desktop Runtime, FFmpeg และ FFprobe
+
+1. กดปุ่ม **Download** ด้านบนเพื่อเปิดหน้าเวอร์ชันล่าสุด
+2. เปิดหัวข้อ **Assets** ที่ท้ายหน้า
+3. ดาวน์โหลด **`NZN-ClipJoin-Setup-win-x64.exe`** แล้วเปิดไฟล์เพื่อติดตั้ง จากนั้นเปิด NZN-ClipJoin จากเมนู Start
+
+
+| แพ็กเกจอื่น | วิธีเปิด |
 | --- | --- |
-| [NZN-ClipJoin-Run-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Run-win-x64.exe) | ดับเบิลคลิกเพื่อเปิดแอป ครั้งแรกโปรแกรมจะแตกไฟล์ไว้ในโฟลเดอร์ของผู้ใช้ Windows ให้เอง |
-| [NZN-ClipJoin-Setup-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Setup-win-x64.exe) | ติดตั้งสำหรับบัญชี Windows ที่ใช้อยู่ แล้วเปิดจากเมนู Start ถอนการติดตั้งได้ที่ **Settings → Apps → Installed apps** |
-| [NZN-ClipJoin-Portable-win-x64.zip](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Portable-win-x64.zip) | แตก ZIP ทั้งชุดลงในโฟลเดอร์ที่เขียนไฟล์ได้ แล้วเปิด `NZN-ClipJoin.exe` โดยเก็บโฟลเดอร์ `tools` ไว้ข้างแอป |
+| [Run EXE](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Run-win-x64.exe) | ดับเบิลคลิกเพื่อเปิด ครั้งแรกแอปจะแตกไฟล์ไว้ในโฟลเดอร์ของผู้ใช้ Windows |
+| [Portable ZIP](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Portable-win-x64.zip) | แตก ZIP ทั้งชุดลงในโฟลเดอร์ที่เขียนไฟล์ได้ แล้วเปิด `NZN-ClipJoin.exe` โดยเก็บโฟลเดอร์ `tools` ไว้ข้างแอป |
 
-### ZIP Portable สำหรับใช้กับ FFmpeg ที่ติดตั้งเอง
+หากใช้เวอร์ชัน 1.4.0 ขึ้นไป กด **Check for updates** ในหน้าหลักได้เลย รุ่นก่อนหน้านั้นให้ดาวน์โหลดจาก GitHub Releases
+
+## วิธีเริ่มใช้งาน
+
+1. เลือกโฟลเดอร์ที่มีไฟล์ MP4 จาก GoPro โดยตรง เช่น `E:\DCIM\100GOPRO`
+2. คลิกภาพย่อเพื่อพรีวิว แล้วติ๊กรายการที่ต้องการรวม
+3. เลือกโฟลเดอร์ปลายทางคนละโฟลเดอร์กับต้นทาง แล้วกด **รวมวิดีโอ**
+
+[คู่มือใช้งาน](docs/usage.md) · [สร้างแพ็กเกจจากซอร์สโค้ด](docs/windows-packages.md) · [สัญญาอนุญาตของไลบรารีและเครื่องมือที่ใช้](docs/dependency-licenses.md)
+
+---
+
+<details><summary>คู่มือฉบับละเอียด การแก้ปัญหา และการพัฒนา</summary>
+
+ZIP Portable สำหรับใช้กับ FFmpeg ที่ติดตั้งเอง
 
 ZIP ที่สร้างด้วย `Publish-Portable.ps1` มี .NET Desktop Runtime มาในตัว ตั้งค่า FFmpeg ที่ต้องการใช้ตามขั้นตอนด้านล่าง
 
@@ -181,3 +234,24 @@ dotnet test NZN-ClipJoin.slnx -c Release
 ## สัญญาอนุญาต
 
 ซอร์สโค้ด NZN-ClipJoin ใช้สัญญาอนุญาต MIT แพ็กเกจ Windows มีเอกสารสัญญาอนุญาตของแอปและ .NET Runtime รวมถึงเอกสาร LGPL และซอร์สโค้ดของ FFmpeg ที่มากับแพ็กเกจ [MIT](LICENSE) · [สัญญาอนุญาตของส่วนประกอบ](docs/dependency-licenses.md)
+
+</details>
+
+---
+
+## 💬 แจ้งปัญหา / แนะนำฟีเจอร์ (Feedback)
+
+หากพบปัญหา ให้แนบเวอร์ชันแอป เวอร์ชัน Windows และขั้นตอนที่ทำให้เกิดปัญหา ส่งรายงานหรือเสนอฟีเจอร์ได้ที่ [GitHub Issues](https://github.com/Ntdpz/NZN-ClipJoin/issues)
+
+---
+
+<div align="center">
+  <br />
+  <a href="https://github.com/Ntdpz">
+    <img src="assets/signature-nzn.png" height="65" alt="Created by NZN" />
+  </a>
+  <p>
+    <b>พัฒนาโดย NZN</b><br />
+    <sub><a href="https://github.com/Ntdpz?tab=repositories">ดูแอปอื่นๆ ทั้งหมดของ NZN</a> • เผยแพร่แบบ Open Source (<a href="LICENSE">MIT</a>)</sub>
+  </p>
+</div>
