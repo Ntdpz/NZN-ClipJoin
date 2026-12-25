@@ -5,7 +5,7 @@
 
   <h1>NZN-ClipJoin</h1>
   <p><b>รวมคลิป GoPro HERO7 ที่ถูกแบ่งเป็นหลายตอนให้เป็น MP4 ไฟล์เดียวบน Windows</b></p>
-  <p><a href="README.en.md">English</a> · <a href="README.th.md">เอกสารฉบับละเอียดภาษาไทย</a></p>
+  <p><b>ภาษาไทย</b> · <a href="README.en.md" hreflang="en">English</a></p>
 
   <p>
     <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases/latest">
@@ -73,7 +73,7 @@
 2. คลิกภาพย่อเพื่อพรีวิว แล้วติ๊กรายการที่ต้องการรวม
 3. เลือกโฟลเดอร์ปลายทางคนละโฟลเดอร์กับต้นทาง แล้วกด **รวมวิดีโอ**
 
-[คู่มือใช้งาน](docs/usage.md) · [สร้างแพ็กเกจจากซอร์สโค้ด](docs/windows-packages.md) · [สัญญาอนุญาตของไลบรารีและเครื่องมือที่ใช้](docs/dependency-licenses.md)
+[คู่มือใช้งาน](docs/usage.md) · [เอกสารฉบับละเอียด](README.th.md) · [สร้างแพ็กเกจจากซอร์สโค้ด](docs/windows-packages.md) · [สัญญาอนุญาตของไลบรารีและเครื่องมือที่ใช้](docs/dependency-licenses.md)
 
 ---
 

@@ -1,32 +1,84 @@
-# NZN-ClipJoin
+<div align="center">
+  <img src="assets/cover.png" alt="NZN-ClipJoin cover with the owl logo and main app window" width="100%" />
 
-[Home](README.md) · **English** · [ภาษาไทย](README.th.md)
+  <br /><br />
 
-<img src="docs/logo.png" alt="NZN-ClipJoin logo with a two-tone pink owl and a play symbol on a dark background" width="88" />
+  <h1>NZN-ClipJoin</h1>
+  <p><b>Join split GoPro HERO7 clips into a single MP4 on Windows</b></p>
+  <p><a href="README.md" hreflang="th">ภาษาไทย</a> · <b>English</b></p>
 
-NZN-ClipJoin is an open-source Windows desktop app that joins the files from a split GoPro HERO7 recording into a single MP4. Open a folder on an SD card or local drive, preview the chapters in order, and join them with FFmpeg stream copy to preserve the original video and audio quality. The entire workflow runs offline.
+  <p>
+    <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases/latest">
+      <img src="https://img.shields.io/github/v/release/Ntdpz/NZN-ClipJoin?style=for-the-badge&amp;label=Version&amp;color=ff6b6b" alt="Latest Version" />
+    </a>
+    <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases">
+      <img src="https://img.shields.io/github/downloads/Ntdpz/NZN-ClipJoin/total?style=for-the-badge&amp;label=Downloads&amp;color=1dd1a1" alt="Total Downloads" />
+    </a>
+    <img src="https://img.shields.io/badge/Free-100%25_Open_Source-48dbfb?style=for-the-badge" alt="Free and open source" />
+  </p>
 
-![NZN-ClipJoin showing the recording list, preview, and chapter filmstrip](docs/screenshot.png)
+  <br />
 
-## Features
+  <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases/latest">
+    <img src="assets/btn-download-nzn.png" height="80" alt="Download Latest Version" />
+  </a>
 
-- Automatically group and sort GoPro clips by filename, with warnings for missing or duplicate chapters.
-- Browse thumbnails, play recordings, and preview chapter transitions in the main window. The recording you preview is independent of the boxes you check for merging.
-- Queue several recordings at once and monitor progress, bytes written, throughput, and estimated time remaining. You can stop the queue while it runs.
-- Check available space and validate the finished file before saving. The app skips existing output names and reports the outcome of each recording.
-- Use the Thai interface in light or dark mode, with a pink accent palette. Hover over an icon to see its action.
+  <p>
+    <sub>Download the latest version for free • <a href="https://github.com/Ntdpz/NZN-ClipJoin/releases">Browse all releases</a></sub>
+  </p>
+</div>
 
-## Install and run
+---
 
-Check [GitHub Releases](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest) for Windows x64 downloads. If no packages are listed, follow the [Windows packaging guide](docs/windows-packages.md) to build them under `dist/windows-x64/`. All three packages include the .NET Desktop Runtime, FFmpeg, and FFprobe.
+## 🖥️ Screenshots
 
-| Download | How to use it |
+<div align="center">
+  <img src="assets/screen-1.png" width="240" alt="Main window with a GoPro recording list, preview, and chapter timeline" />
+  &nbsp;
+  <img src="assets/screen-2.png" width="240" alt="Settings for the theme, FFmpeg folder, and track omission" />
+  &nbsp;
+  <img src="assets/screen-3.png" width="240" alt="Confirmation dialog for omitting Timecode and SOS tracks" />
+</div>
+
+---
+
+## ✨ Features
+
+* **Group and sort chapters automatically.** The app recognizes GoPro `GH` and `GX` filenames and flags missing or duplicate chapters.
+* **Preview before joining.** Play chapters in order and check the transitions between them.
+* **Queue multiple recordings.** FFmpeg stream copy preserves the original video and audio quality. The app shows progress and validates each output before saving.
+* **Free to use.** Preview and join clips offline.
+
+---
+
+## 📥 Download and install
+
+All three Windows x64 packages include the .NET Desktop Runtime, FFmpeg, and FFprobe.
+
+1. Click **Download** above to open the latest release.
+2. Find the **Assets** section at the bottom of the release.
+3. Download and run **`NZN-ClipJoin-Setup-win-x64.exe`**, then open NZN-ClipJoin from the Start menu.
+
+| Other packages | How to open |
 | --- | --- |
-| [NZN-ClipJoin-Run-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Run-win-x64.exe) | Double-click to open. The launcher prepares its files under your Windows profile on first use. |
-| [NZN-ClipJoin-Setup-win-x64.exe](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Setup-win-x64.exe) | Install for your Windows account, then open NZN-ClipJoin from Start. Uninstall from **Settings → Apps → Installed apps**. |
-| [NZN-ClipJoin-Portable-win-x64.zip](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Portable-win-x64.zip) | Extract the whole ZIP into a writable folder, then open `NZN-ClipJoin.exe`. Keep the `tools` folder beside it. |
+| [Run EXE](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Run-win-x64.exe) | Double-click to open. On first launch, the app extracts its files under your Windows user profile. |
+| [Portable ZIP](https://github.com/Ntdpz/NZN-ClipJoin/releases/latest/download/NZN-ClipJoin-Portable-win-x64.zip) | Extract the entire ZIP to a writable folder and run `NZN-ClipJoin.exe`. Keep the `tools` folder beside the executable. |
 
-### Portable ZIP with your own FFmpeg
+For version 1.4.0 or later, select **Check for updates** in the main window. For earlier versions, download the latest package from GitHub Releases.
+
+## Quick start
+
+1. Select the folder that directly contains your GoPro MP4 files, such as `E:\DCIM\100GOPRO`
+2. Click a thumbnail to preview a recording, then check the recordings you want to join.
+3. Choose a separate output folder and click **รวมวิดีโอ** (Merge videos).
+
+[User guide in Thai](docs/usage.md) · [Build Windows packages](docs/windows-packages.md) · [Dependency licenses](docs/dependency-licenses.md)
+
+---
+
+<details><summary>Usage reference, troubleshooting, and development</summary>
+
+Portable ZIP with your own FFmpeg
 
 The app-only ZIP built by `Publish-Portable.ps1` includes the .NET Desktop Runtime. To use that ZIP with your own FFmpeg build, follow these steps.
 
@@ -43,17 +95,9 @@ NZN-ClipJoin/
     └── ffprobe.exe
 ```
 
-## Preview and join recordings
+##
 
-1. Drop the folder containing your clips onto the window, or use the folder icon beside the source field. For a GoPro SD card, select the folder that directly contains the MP4 files, such as `E:\DCIM\100GOPRO`.
-2. Click a thumbnail on the left to load the preview on the right, then press Play. Click a chapter in the filmstrip to jump to its start. The marks on the timeline show the chapter boundaries.
-3. To check a transition, select the second chapter or any later chapter and press the transition preview icon at the right end of the timeline.
-4. Check the recordings to join. Select an existing output folder separate from the source folder, then click **รวมวิดีโอ** (Merge videos).
-5. Once the queue finishes, use the document icon to see the results or the open-folder icon to find the output files, such as `GoPro_2833.mp4`.
-
-[Quick-start guide in Thai](docs/usage.md) · [Interface design notes](design.md)
-
-## Supported filenames and output naming
+Supported filenames and output naming
 
 The app accepts GoPro MP4 filenames with a `GH` or `GX` prefix, a two-digit chapter number, and a four-digit recording ID. For example, `GH012833.MP4` is chapter `01` of recording `2833` with the `GH` prefix. Filename matching is case-insensitive, and recording IDs such as `0042` retain their leading zeros.
 
@@ -171,11 +215,25 @@ The script creates `dist/NZN-ClipJoin-win-x64.zip` and `dist/portable-win-x64/NZ
 | The queue finishes with no new files | Open the results to check for existing output names, insufficient storage, or incompatible streams. |
 | The estimated output is too large for FAT32 | Select an NTFS or exFAT output drive for files around 4 GiB or larger. |
 
-## Contributing
+##
 
-- Report bugs or suggest features in [GitHub Issues](https://github.com/Ntdpz/NZN-ClipJoin/issues). For a merge or preview bug, include the app version, Windows version, example filenames, and steps to reproduce it.
-- To submit a change, fork the repository, create a branch, and run the test command above. Open a [pull request](https://github.com/Ntdpz/NZN-ClipJoin/pulls) describing the change and how you verified it.
+</details>
 
-## License
+---
 
-The NZN-ClipJoin source is licensed under MIT. The Windows packages include the app and .NET Runtime license notices, along with the LGPL notices and source for the bundled FFmpeg build. [MIT license](LICENSE) · [Dependency licenses](docs/dependency-licenses.md)
+## 💬 Feedback
+
+Report bugs or suggest features on [GitHub Issues](https://github.com/Ntdpz/NZN-ClipJoin/issues). Include the app version, Windows version, and steps to reproduce the issue in bug reports. For code changes, fork the repository, run the tests, and describe how you verified the change in your [pull request](https://github.com/Ntdpz/NZN-ClipJoin/pulls).
+
+---
+
+<div align="center">
+  <br />
+  <a href="https://github.com/Ntdpz">
+    <img src="assets/signature-nzn.png" height="65" alt="Created by NZN" />
+  </a>
+  <p>
+    <b>Developed by NZN</b><br />
+    <sub><a href="https://github.com/Ntdpz?tab=repositories">More apps by NZN</a> • Open source (<a href="LICENSE">MIT</a>)</sub>
+  </p>
+</div>
